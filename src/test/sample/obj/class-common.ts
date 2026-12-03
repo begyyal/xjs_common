@@ -78,16 +78,13 @@ export class CLS_C extends CLS_Base implements IF_C {
     }
 }
 export class CLS_D extends CLS_Base {
-    @DType.required
+    @DType.required(-1)
     @DType.number
-    id?: number;
+    id: number = -1;
     @DType.object(CLS_C)
     cls_c?: CLS_C;
-    constructor(
-        id?: number,
-        cls_c?: CLS_C) {
+    constructor(cls_c?: CLS_C) {
         super();
-        this.id = id;
         this.cls_c = cls_c;
     }
 }

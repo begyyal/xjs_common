@@ -82,7 +82,7 @@ mt.appendUnit("validate", function (this: TestUnit<{
         this.check(UType.validate(c.class_a).length === 0);
     });
     this.clearContextGen();
-    this.appendCase("validate non class object with ctor.", function (this: TestCase) {
+    this.appendCase("validate a non class object with ctor.", function (this: TestCase) {
         this.check(UArray.eq(UType.validate({}, CLS_A), ["id"]));
     });
     this.appendCase("validate non class properties with ctor.", function (this: TestCase) {
@@ -92,10 +92,17 @@ mt.appendUnit("validate", function (this: TestUnit<{
         const o2: IF_C = { cls: { id: 1 }, rcd: { a: { id: 1 } }, ary: [{ id: 1 }] };
         this.check(UType.validate(o2, CLS_C).length === 0);
     });
-    this.appendCase("exlude option works correctly.", function (this: TestCase) {
+    this.appendCase("exclude option works correctly.", function (this: TestCase) {
         const keys: RecursiveKey<CLS_D>[] = ["id", "cls_c.cls"]; // check if "excessive stack depth" error occurs.
         const invalid = UType.validate({ cls_c: { cls: 1 } }, CLS_D, keys);
         this.check(invalid.length === 0, () => invalid);
+    });
+    this.appendCase("validate a required property with a dummy value to be ignored.", function (this: TestCase) {
+        const cls = new CLS_D();
+        const invalid = UType.validate(cls);
+        cls.id = 1;
+        const valid = UType.validate(cls);
+        this.check(UArray.eq(invalid, ["id"]) && valid.length === 0, () => invalid);
     });
 });
 mt.appendUnit("isArray", function (this: TestUnit<{

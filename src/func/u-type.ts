@@ -41,6 +41,7 @@ export namespace UType {
     function validateProp(k: string, prop: any, td: TypeDesc, exclude?: string[]): string[] {
         if (exclude?.includes(k)) return [];
         if (isEmpty(prop)) return td.req ? [k] : [];
+        if (td.req && td.reqDummyValue === prop) return [k];
         if (td.t && typeof prop !== td.t) return [k];
         const joinKey = (k2: string) => `${k}.${k2}`;
         const exclude4k = exclude && exclude.filter(ek => ek.startsWith(k + ".")).map(ek => ek.substring(k.length + 1));

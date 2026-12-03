@@ -10,6 +10,7 @@ export interface TypeDesc {
     t?: Type;
     /** express required. */
     req?: boolean;
+    reqDummyValue?: any;
     /** type description of each value in an array. */
     ary?: TypeDesc;
     /** express class of the property decorated with {@link DType}. */
@@ -47,8 +48,11 @@ export namespace DType {
         });
     }
     /** expresses a required property. */
-    export function required(target: Object, propKey: string): void {
-        setDesc(target, propKey, (td) => td.req = true);
+    export function required(target: Object, propKey: string): void;
+    export function required(dummyValue: any): (target: Object, propKey: string) => void;
+    export function required(targetOrDummy: any, propKey?: string): void | ((target: Object, propKey: string) => void) {
+        if (propKey) setDesc(targetOrDummy, propKey, td => td.req = true);
+        else return (target: Object, propKey: string) => setDesc(target, propKey, td => { td.req = true; td.reqDummyValue = targetOrDummy; });
     }
     /**
      * expresses an array.
