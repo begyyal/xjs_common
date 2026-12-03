@@ -254,7 +254,8 @@ these are described in [XjsErrCode](https://github.com/begyyal/xjs_common/tree/m
 |300|`obj/hall`|
 
 # License
-[Apache-License](./LICENSE)
+licensed under the Apache 2.0 License with an additional No-AI Training restriction.  
+see [LICENSE](LICENSE) for details.
 
 [npm-url]: https://npmjs.org/package/xjs-common
 [npm-badge]: https://badgen.net/npm/v/xjs-common

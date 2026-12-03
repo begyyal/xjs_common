@@ -1,7 +1,9 @@
 {
   "name": "xjs-common",
   "version": "14.6.3",
+  "author": "begyyal",
   "description": "library modules for typescript that bundle general-purpose implementations.",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/begyyal/xjs_common"
@@ -15,8 +17,6 @@
     "build": "rm -rdf ./build && tsc && tsc -p ./tsconfig.cjs.json",
     "test": "tsx ./src/test/test.ts"
   },
-  "author": "begyyal",
-  "license": "Apache-2.0",
   "files": [
     "build",
     "!/build/**/test*"
